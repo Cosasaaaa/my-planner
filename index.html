@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>My Planner</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="theme-color" content="#b3c4ee"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My Planner"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css"></head><body data-sky="morning">
+<div id="scene"></div>
+<div id="app"><aside id="side"><h2 id="yr"></h2><p class="dot" id="wd"></p><nav id="nav" aria-label="Sections"></nav></aside>
+<main><p id="status" role="status">Opening your planner…</p><div id="body" inert>
+
+<div id="v-today"><div id="hero"></div><div class="grid">
+ <section class="card"><div class="ttl"><h2 id="hab-t">Today’s habits</h2><small class="soft" id="hab-n"></small></div><div class="ttl"><div class="seg" id="filt"></div><div class="chips"><button data-a="hedit" id="hedit">Edit</button><button class="go" data-a="ask" data-v="habit">New habit</button></div></div><div id="habs" class="hab"></div><div id="sugg"></div></section>
+ <div class="grid c2"><section class="card"><div class="ttl"><h2 id="task-t">Tasks</h2><button data-a="now">Today</button></div><div id="strip" class="strip"></div><div id="late"></div><form class="add" data-scope="day"><input id="add-day" placeholder="Add a task" aria-label="New task" autocomplete="off"><input id="add-time" class="sm" type="time" aria-label="Time, optional"><button class="go">Add</button></form><div id="l-day"></div></section>
+ <div class="grid"><section class="card"><h2>Mood</h2><div id="mood" class="moods"></div></section><section class="card"><h2>Journal</h2><textarea id="note" data-f="note" aria-label="Journal" placeholder="One good thing about today"></textarea></section></div></div>
+ <div class="grid c2"><section class="card"><h2>This week <small>routine</small></h2><div id="r-week"></div></section><section class="card"><h2>This month <small>routine</small></h2><div id="r-month"></div></section></div></div></div>
+
+<div id="v-calendar" hidden><div class="head"><h1 id="cal-t"></h1><div class="chips"><div class="seg" id="calseg"></div><button data-a="find">Search</button><div style="display:flex;gap:7px"><button data-a="step" data-v="-1" aria-label="Previous">‹</button><button data-a="now">Today</button><button data-a="step" data-v="1" aria-label="Next">›</button></div></div></div><div class="grid">
+ <section class="card" id="c-month"><div id="cal" class="cal mcal"></div><p class="soft" style="margin-top:10px">Blue fills up as you do your habits. Numbers are tasks done out of planned.</p></section>
+ <div id="c-week" class="grid"><div id="week" class="week"></div><section class="card"><h2>Habit tracker</h2><div id="track" class="scroll"></div></section></div>
+ <div class="grid c2"><section class="card"><h2>Focus this week</h2><form class="add" data-scope="week"><input id="add-week" placeholder="Add something for the week" aria-label="New item for the week" autocomplete="off"><button class="go">Add</button></form><div id="l-week"></div></section><section class="card"><h2>Focus this month</h2><form class="add" data-scope="month"><input id="add-month" placeholder="Add something for the month" aria-label="New item for the month" autocomplete="off"><button class="go">Add</button></form><div id="l-month"></div></section></div></div></div>
+
+<div id="v-health" hidden><div class="head"><div><p id="h-day" class="soft"></p><h1>Health</h1></div><span class="dot" id="h-w"></span></div><div class="grid c3">
+ <section class="card"><h2>Water <small>tap the glass</small></h2><div id="water" class="water"></div></section>
+ <section class="card"><h2>Sleep <small>drag the dial</small></h2><div id="dial" role="slider" tabindex="0" aria-label="Hours slept" aria-valuemin="4" aria-valuemax="12"></div></section>
+ <section class="card"><h2>This week</h2><div id="tubes"></div></section>
+ <section class="card"><h2>Steps</h2><div id="steps"></div></section>
+ <section class="card w2"><h2>Workouts <small id="wg"></small></h2><div id="work"></div></section></div></div>
+
+<div id="v-goals" hidden><div class="head"><h1>Goals</h1><button class="go" data-a="ask" data-v="goal">New goal</button></div><div id="goals" class="grid c2"></div></div>
+
+<div id="v-finances" hidden><div class="head"><h1 id="fin-t"></h1><div class="chips"><button data-a="mstep" data-v="-1" aria-label="Previous month">‹</button><button data-a="mstep" data-v="1" aria-label="Next month">›</button></div></div><div class="grid c3">
+ <section class="card"><h2>Savings jar <small id="sv-g"></small></h2><div id="jar"></div><form class="add" id="f-save" style="margin-top:10px"><input id="sv-a" inputmode="decimal" placeholder="Amount" aria-label="Amount to save" autocomplete="off"><button class="go">Add</button></form><button class="link" data-a="ask" data-v="takeout">Take money out</button></section>
+ <section class="card w2"><h2>This month</h2><div id="inout"></div><form class="add" id="f-inc" style="margin-top:12px"><input id="in-n" placeholder="Income, e.g. salary" aria-label="Income name" autocomplete="off"><input id="in-a" class="sm" inputmode="decimal" placeholder="Amount" aria-label="Income amount" autocomplete="off"><button class="go">Add</button></form><div id="l-inc"></div></section>
+ <section class="card w2"><div class="ttl"><h2>Budget</h2><button data-a="ask" data-v="cat">New category</button></div><p class="soft">Tap a category to add what you spent.</p><div id="bud"></div><div id="l-sp"></div></section>
+ <section class="card"><h2>No-spend days <small id="ns-n"></small></h2><div id="nospend" class="cal"></div></section></div></div>
+
+<div id="v-content" hidden><div class="head"><h1>Content</h1><button class="go" data-a="ask" data-v="content">New post</button></div><div id="cont" class="cols4"></div></div>
+
+<div id="v-vision" hidden><div class="head"><h1>Vision board</h1><span class="dot" id="v-n"></span></div><section class="card" style="margin-bottom:14px"><div class="chips"><button class="go" id="v-add" data-a="pickphoto">Add photos</button><button data-a="ask" data-v="vnote">Add note</button><button data-a="ask" data-v="vword">Add word</button><button data-a="vtape">Add tape</button><input id="v-file" type="file" accept="image/*" multiple hidden></div><div id="stick" class="stick"></div><div class="chips" id="v-tools"><button data-a="vt" data-v="big">Bigger</button><button data-a="vt" data-v="small">Smaller</button><button data-a="vt" data-v="turn">Turn</button><button data-a="vt" data-v="front">Bring to front</button><button data-a="vt" data-v="edit">Edit text</button><button data-a="vt" data-v="del">Delete</button></div></section><div id="board"></div></div>
+
+<div id="v-year" hidden><div class="head"><h1 id="y-t"></h1><div class="seg" id="yseg"></div></div><section class="card"><div id="dots"></div><div id="y-d" style="margin-top:14px;min-height:44px"></div></section></div>
+
+<div id="v-reset" hidden><div class="head"><h1 id="rs-t"></h1><div class="chips"><button data-a="mstep" data-v="-1" aria-label="Previous month">‹</button><button data-a="mstep" data-v="1" aria-label="Next month">›</button></div></div><div class="grid"><div id="stats" class="grid c3 st"></div><div class="grid c2"><section class="card"><h2>Reset checklist</h2><div id="rsl"></div></section><section class="card" style="display:grid;gap:12px"><h2 style="margin:0">Look back, look ahead</h2><label>What went well?<textarea id="rs-well" data-f="well"></textarea></label><label>What am I letting go of?<textarea id="rs-go" data-f="go"></textarea></label><label>What matters next month?<textarea id="rs-next" data-f="next"></textarea></label></section></div></div></div>
+
+<div id="v-settings" hidden><div class="head"><h1>Settings</h1></div><div class="grid c2"><section class="card" style="display:grid;gap:13px;align-content:start"><h2 style="margin:0">You</h2><label>Your name<input id="s-name" data-f="name" autocomplete="off"></label><label>My word for the year<input id="s-word" data-f="word" autocomplete="off"></label><label>Currency<input id="s-cur" data-f="cur" autocomplete="off" placeholder="€, $, £, MAD"></label><label>Sky<select id="s-sky" data-f="sky"><option value="auto">Follow the time of day</option><option value="morning">Morning</option><option value="noon">Midday</option><option value="sunset">Sunset</option><option value="night">Night</option></select></label><label>Scene<select id="s-scene" data-f="scene"><option value="mountains">Mountains</option><option value="sea">Seaside</option><option value="lavender">Lavender hills</option></select></label></section>
+ <section class="card" style="display:grid;gap:13px;align-content:start"><h2 style="margin:0">Targets</h2><label>Glasses of water a day<input id="s-water" data-f="gwater" type="number" min="1" max="20"></label><label>Hours of sleep<input id="s-sleep" data-f="gsleep" type="number" min="4" max="12" step="0.5"></label><label>Steps a day<input id="s-steps" data-f="gsteps" type="number" min="500" step="500"></label><label>Workouts a week<input id="s-work" data-f="gwork" type="number" min="1" max="14"></label><label>Savings goal<input id="s-save" data-f="gsave" type="number" min="1"></label></section><section class="card w2"><h2>Your data</h2><p style="margin-bottom:12px">Everything you write stays on this device. Save a backup now and then, or use one to copy your planner to another device.</p><div class="chips"><button class="go" data-a="backup">Save a backup</button><button data-a="restore">Add from a backup</button><input id="r-file" type="file" accept=".json,application/json" hidden></div></section></div></div>
+
+</div></main></div>
+<nav id="bar" aria-label="Sections"></nav>
+<dialog id="dlg" aria-labelledby="dlg-t"><h2 id="dlg-t"></h2><form id="dlg-f"></form></dialog>
+<dialog id="more" aria-label="More sections"><div></div></dialog>
+<dialog id="ds" aria-label="Search"><h2 style="margin-bottom:12px">Search</h2><input id="q" type="search" placeholder="Tasks, goals, posts and journal" aria-label="Search"><div id="res" style="margin:10px 0"></div><button data-a="close">Close</button></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="scene.js"></script><script src="app.js"></script></body></html>
